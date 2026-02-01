@@ -403,13 +403,17 @@ export class Song {
       latest = this.sequence.length * patternStepDuration;
     }
 
-    const playDuration = Math.max(2, latest + 0.5);
+    // --- UI playback end synced to Tone clock ---
+    const END_PADDING = 0.1; // envelope safety margin
+
+    const endTime = latest + END_PADDING;
+    const delayMs = Math.max(0, (endTime - this.audio.now()) * 1000);
 
     this.isPlaying = true;
     this.stopTimer = setTimeout(() => {
       this.isPlaying = false;
       this.stopTimer = null;
-    }, playDuration * 1000);
+    }, delayMs);
   }
 
 
@@ -503,7 +507,7 @@ export class Song {
       rootKey: this.rootKey,
       scale: this.scale,
     };
-    
+
     const json = JSON.stringify(data, null, 2);
     const blob = new Blob([json], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -526,7 +530,7 @@ export class Song {
       try {
         const json = e.target?.result as string;
         const data = JSON.parse(json);
-        
+
         // Validate the data structure
         if (!data || typeof data !== 'object') {
           alert('Invalid file format');
@@ -536,7 +540,7 @@ export class Song {
         // Clear current localStorage and load the new data
         localStorage.clear();
         localStorage.setItem(this.storageKey, JSON.stringify(data));
-        
+
         // Reload the page to apply the changes
         window.location.reload();
       } catch (error) {
@@ -545,7 +549,7 @@ export class Song {
       }
     };
     reader.readAsText(file);
-    
+
     // Reset the input so the same file can be selected again
     input.value = '';
   }
