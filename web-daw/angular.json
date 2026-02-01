@@ -42,8 +42,7 @@
                   "maximumError": "8kB"
                 }
               ],
-              "outputHashing": "all",
-              "baseHref": "/minimalistic-web-daw/"
+              "outputHashing": "all"
             },
             "development": {
               "optimization": false,

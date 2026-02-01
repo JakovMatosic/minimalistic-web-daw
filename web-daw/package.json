@@ -7,7 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "deploy": "git push origin --delete gh-pages || echo no-branch && ng deploy --base-href=/minimalistic-web-daw/"
+    "deploy": "git push origin --delete gh-pages || echo no-branch & ng deploy --base-href=/minimalistic-web-daw/"
   },
   "prettier": {
     "printWidth": 100,
