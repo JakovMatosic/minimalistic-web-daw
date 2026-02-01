@@ -158,3 +158,12 @@
   filter: saturate(0.45) brightness(0.8);
   pointer-events: auto;
 }
+
+.playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: red;
+  pointer-events: none;
+}

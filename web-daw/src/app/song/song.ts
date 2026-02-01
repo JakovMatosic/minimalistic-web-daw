@@ -44,6 +44,17 @@ export class Song {
   isPrimed = false;
   isPriming = false;
 
+  // --- Playhead state ---
+  playbackStartTime = 0;
+  playheadRafId: number | null = null;
+
+  // Piano roll
+  currentQuarterStep = 0;
+
+  // Sequencer
+  currentSequenceStep = 0;
+
+
   // Piano roll octave range
   pianoRollMinOctave = 4;
   pianoRollMaxOctave = 5;
@@ -325,6 +336,8 @@ export class Song {
     // Minimal buffer - everything is already primed
     const currentTime = this.audio.now();
     const scheduleStartTime = currentTime + 0.01; // Just 10ms buffer
+    this.playbackStartTime = scheduleStartTime;
+    this.startPlayheadLoop(noteStepDuration, patternStepDuration);
 
     let latest = 0;
 
@@ -425,7 +438,52 @@ export class Song {
       this.stopTimer = null;
     }
     this.isPlaying = false;
+    if (this.playheadRafId) {
+      cancelAnimationFrame(this.playheadRafId);
+      this.playheadRafId = null;
+    }
+
+    this.currentQuarterStep = 0;
+    this.currentSequenceStep = 0;
+
   }
+
+  startPlayheadLoop(
+    noteStepDuration: number,
+    patternStepDuration: number
+  ) {
+    const totalQuarterSteps = 64; // your piano roll resolution
+
+    const tick = () => {
+      if (!this.isPlaying) return;
+
+      const now = this.audio.now();
+      const elapsed = now - this.playbackStartTime;
+
+      if (elapsed < 0) {
+        this.playheadRafId = requestAnimationFrame(tick);
+        return;
+      }
+
+      // --- Piano roll position ---
+      const quarterFloat = elapsed / noteStepDuration;
+      this.currentQuarterStep =
+        Math.floor(quarterFloat) % totalQuarterSteps;
+
+      // --- Sequencer position ---
+      this.currentSequenceStep =
+        Math.floor(elapsed / patternStepDuration);
+
+      this.playheadRafId = requestAnimationFrame(tick);
+    };
+
+    if (this.playheadRafId) {
+      cancelAnimationFrame(this.playheadRafId);
+    }
+
+    this.playheadRafId = requestAnimationFrame(tick);
+  }
+
 
   saveToStorage() {
     const data = {

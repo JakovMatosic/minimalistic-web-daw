@@ -25,6 +25,7 @@ export class Playback implements OnInit, OnChanges {
   @Input() bpm: number = 120;
   @Input() isPlaying: boolean = false;
   @Input() instruments: Instrument[] = [];
+  @Input() currentStep = 0;
   @Output() bpmChange = new EventEmitter<number>();
   @Output() togglePlay = new EventEmitter<void>();
   @Output() sequenceChange = new EventEmitter<SequenceItem[][]>();
@@ -114,6 +115,11 @@ export class Playback implements OnInit, OnChanges {
   getInstrumentPatterns(instrumentId: string) {
     const instrument = this.instruments.find(i => i.id === instrumentId);
     return instrument?.patterns || [];
+  }
+
+  getPlayheadLeft(): string {
+    if (this.sequenceLength === 0) return '0%';
+    return `${(this.currentStep / this.sequenceLength) * 100}%`;
   }
 
   hasPatternInStep(instrumentId: string, stepIndex: number): boolean {

@@ -119,14 +119,15 @@
     </app-drum-roll>
 
     <app-piano-roll *ngSwitchDefault [track]="currentPattern.track" [minOctave]="pianoRollMinOctave"
-      [maxOctave]="pianoRollMaxOctave" (ngModelChange)="saveToStorage()" [rootKey]="rootKey" [scale]="scale">
+      [maxOctave]="pianoRollMaxOctave" (ngModelChange)="saveToStorage()" [rootKey]="rootKey" [scale]="scale"
+      [playheadStep]="currentQuarterStep" [isPlaying]="isPlaying">
     </app-piano-roll>
 
   </ng-container>
 
   <app-playback [bpm]="bpm" [isPlaying]="isPlaying" [instruments]="instruments" (bpmChange)="bpm = $event"
     (togglePlay)="togglePlay()" (sequenceChange)="onSequenceChange($event)"
-    (openInstrument)="openInstrumentFromPlayback($event)">
+    (openInstrument)="openInstrumentFromPlayback($event)" [currentStep]="currentSequenceStep">
   </app-playback>
 
   <app-instrument-settings-bar [instruments]="instruments"

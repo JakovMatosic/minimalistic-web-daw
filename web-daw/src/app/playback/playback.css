@@ -289,3 +289,10 @@ button:active {
   outline: 2px solid #6366f1;
   outline-offset: -2px;
 }
+
+.sequencer-playhead {
+  width: calc(100% / var(--sequence-length));
+  background: rgba(239, 68, 68, 0.15); /* soft red */
+  border-left: 2px solid rgb(239, 68, 68);
+  z-index: 10;
+}

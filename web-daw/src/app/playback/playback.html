@@ -45,12 +45,15 @@
         </div>
 
         <!-- Pattern Grid -->
-        <div class="patterns-grid">
+        <div class="patterns-grid relative" [style.--sequence-length]="sequenceLength">
           <!-- Step Headers -->
           <div class="grid-header-row">
             <div class="step-header" *ngFor="let i of [].constructor(sequenceLength); let step = index">
               Step {{ step + 1 }}
             </div>
+          </div>
+
+          <div *ngIf="isPlaying" class="sequencer-playhead absolute top-0 bottom-0 pointer-events-none" [style.left]="getPlayheadLeft()">
           </div>
 
           <!-- Sequence Cells -->

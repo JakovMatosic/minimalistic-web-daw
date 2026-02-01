@@ -25,6 +25,9 @@ export class PianoRoll implements OnInit, OnChanges {
   @Input() maxOctave = 5;
   @Input() rootKey = 0;
   @Input() scale: ScaleType = 'major';
+  @Input() playheadStep = 0;
+  @Input() isPlaying = false;
+
 
   octaves = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
   pitches: string[] = [];
@@ -68,6 +71,11 @@ export class PianoRoll implements OnInit, OnChanges {
       Array.from({ length: this.totalSteps }, (_, step) => ({ pitch, step }))
     );
   }
+
+  getPlayheadLeft(): string {
+    return `${(this.playheadStep / this.quarterSteps) * 100}%`;
+  }
+
 
   getQuarterGridCells() {
     return Array.from({ length: this.quarterSteps }, (_, i) => ({

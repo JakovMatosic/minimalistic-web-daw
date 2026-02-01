@@ -10,7 +10,9 @@
   <!-- Grid area -->
   <div class="grid-area relative flex-1 overflow-hidden bg-gray-900" (mousedown)="handleGridMouseDown($event)"
     (mousemove)="handleMouseMove($event)" (mouseup)="endNote()" (mouseleave)="endNote()">
-    
+
+    <div *ngIf="isPlaying" class="playhead absolute top-0 bottom-0 pointer-events-none" [style.left]="getPlayheadLeft()"></div>
+
     <!-- Disabled pitch rows overlay -->
     <div class="row-overlay absolute inset-0" [style.gridTemplateRows]="'repeat(' + pitches.length + ', 1fr)'">
       <div *ngFor="let pitch of pitches" class="piano-row" [class.disabled]="isRowDisabled(pitch)">
