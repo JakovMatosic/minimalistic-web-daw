@@ -484,6 +484,17 @@ export class Song {
     this.playheadRafId = requestAnimationFrame(tick);
   }
 
+  downloadUserGuide() {
+    const url = '/minimalistic-web-daw/assets/Mini Web DAW user guide.pdf';
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Mini Web DAW user guide.pdf';
+    a.target = '_blank'; // optional: allows opening in browser
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
 
   saveToStorage() {
     const data = {
